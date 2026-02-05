@@ -2,6 +2,9 @@ const express = require('express');
 const app = express();
 const path = require('path');
 const cookieparser = require('cookie-parser');
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+const usermodel = require("./models/user");
 
 app.set("view engine","ejs");
 
@@ -22,8 +25,28 @@ const connectDB = async () => {
 };
 connectDB();
 
-app.get("/",(req,res)=>{
-    res.send("hey how are you guyss???");
+app.get("/signup",(req,res)=>{
+    res.render("signup");
 });
+
+app.post("/signup",(req,res)=>{
+
+    let{username,password,email} = req.body;
+
+    bcrypt.genSalt(10,(err,salt)=>{
+        bcrypt.hash(password,salt,async(err,hash)=>{
+            
+            let createduser = await usermodel.create({
+                username,
+                password:hash,
+                email
+            });
+        })
+    })
+
+    const token = jwt.sign({email},"prabalkikey");
+    res.cookie("token",token);
+
+})
 
 app.listen(9000);
