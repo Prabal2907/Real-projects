@@ -19,4 +19,4 @@ const todoschema = mongoose.Schema({
     timestamps:true
 });
 
-module.exports = mongoose.model("todolist","todoschema");
+module.exports = mongoose.model("todolist",todoschema);
