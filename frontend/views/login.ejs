@@ -11,6 +11,7 @@
     body{
         background-color: rgb(38, 36, 36);
         color: whitesmoke;
+        background: url("/images/img2.png") no-repeat center / cover;
     }
     .container{
         height:80%;
@@ -25,13 +26,12 @@
         justify-content: center;
         align-items: center;
         padding-top: 20px;
+        color: #013726;
+        font-weight: 700;
     }
     .input-box{
-        background: rgba(21, 19, 19, 0.347);
         backdrop-filter: blur(50px);
-        -webkit-backdrop-filter: blur(50px);
         padding-top: 15px;
-        border: 1px solid rgba(255, 255, 255, 0.15);
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -39,41 +39,45 @@
         width: 270px;
         height: 230px; 
         gap:20px;   
-        border-radius:25px;
         transition: 0.2s ease-in-out;
+        box-shadow: 0 0 100px rgba(0, 0, 0, 0.6);
+        border-radius: 20px;
+        border: 2px solid rgba(255,255,255,0.18);
     }
     .input-box:hover{
-        background-color:#05132db5;
+        background-color:#01563b63;
     }
     .username{
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(0, 247, 185, 0.062);
         width: 220px;
         height: 30px;
         padding: 10px;
         border-radius: 10px;
         outline: none;
         border: none;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.29);
         transition: 0.2s ease-in-out;
     }
+    .username::placeholder{color: white; font-weight: 600;}
     .username:hover{
         transform: translateY(3px);
-        background-color: #1b3552;
+        background-color: #02230b56;
     }
     .password{
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(0, 247, 185, 0.062);
         width: 220px;
         height: 30px;
         padding: 10px;
         border-radius: 10px;
         outline: none;
         border: none;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.29);
         transition: 0.2s ease-in-out;
     }
+    .password::placeholder{color: white; font-weight: 600;}
     .password:hover{
         transform: translateY(3px);
-        background-color: #1b3552;
+        background-color: #03250b56;
     }
     .btn{
         width: 80px;
@@ -83,12 +87,30 @@
         color: white;
         background-color: rgb(1, 163, 237);
         transition: 0.2s ease-in-out;
+        cursor: pointer;
     }
     .btn:hover{
         transform: translateY(2px);
         background-color: #28e56093;
     }
-
+    .account{
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    p{
+        font-weight: bolder;
+    }
+    a{
+        text-decoration: none;
+        color:rgb(0, 204, 255);
+        font-weight: 700;
+        transition: 0.2s ease-in-out;
+    }
+    a:hover{
+        transform: translateY(-2px);
+        color: #2cf4576d;
+    }
 </style>
 
 <!DOCTYPE html>
@@ -96,7 +118,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>signup page</title>
+    <title>Login-page</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -106,7 +128,11 @@
             <div class="input-box">
                 <input type="box" class="username" name="username" placeholder="username">
                 <input type="box" class="password" name="password" placeholder="password">
-                <input type="submit" class="btn" value="create">
+                <input type="submit" class="btn" value="Login">
+                    <div class="account">
+                        <p>Don't have an account?</p>
+                        <a href="/signup">sign-up</a>
+                </div>
             </div>
         </div>
     </form>

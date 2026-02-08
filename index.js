@@ -6,11 +6,12 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const connectDB = require('./config/db')
 const usermodel = require('./models/userschema')
+const authmiddleware = require('./middlewares/authmiddlewares');
 app.set("view engine","ejs");
 app.set("views", path.join(__dirname, "frontend/views"));
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
-app.use(express.static(path.join(__dirname,"public")));
+app.use(express.static(path.join(__dirname,"frontend/public")));
 app.use(cookieparser());
 
 connectDB();
@@ -24,54 +25,62 @@ app.get("/login",(req,res)=>{
     res.render("login");
 });
 
-app.post("/signup",(req,res)=>{
+app.post("/signup",async(req,res)=>{
+
+    let {username,password,email} = req.body;
+
+    const userexist = await usermodel.findOne({email:email});
+    if(!userexist){
+        return res.send("user already exist");
+    }
+
+    const hashedpass = await bcrypt.hash(password,10);
+
+    const usercreated = await usermodel.create({
+        username,
+        password:hashedpass,
+        email
+    });
     
-    let{username,password,email} = req.body;
-    
-    bcrypt.genSalt(10,(err,salt)=>{
-        bcrypt.hash(password,salt,async(err,hash)=>{
-            
-            let createduser = await usermodel.create({
-                username,
-                password:hash,
-                email
-            });
-        })
-    })
-    
-    let token = jwt.sign({email},"prabalkikey");
+    const token = jwt.sign({email:usercreated.email},"prabalkikey");
     res.cookie("token",token);
-    res.redirect("/login"); 
+    res.redirect("/todo"); 
+
+    if(err){
+        return res.send("something went wrong");
+    }
 });
 
 app.get("/logout",(req,res)=>{
-    res.redirect("signup");
-    res.cookie("");
+    res.clearCookie("token");
+    res.redirect("/signup");
 });
-
-app.get("/todo",(req,res)=>{
-    res.render("todo")
-})
 
 app.post('/login',async(req,res)=>{
 
     let user = await usermodel.findOne({username:req.body.username});
     if(!user){
-        res.send("something went wrong");
-        res.redirect("signup")
+        return res.redirect("/signup");
     }
 
-    bcrypt.compare(req.body.password,user.password,(err,hash)=>{
+    bcrypt.compare(req.body.password,user.password,(err,ismatch)=>{
         if (err) {
             res.send("something went wrong");            
         }
-        else{
+
+        if(!ismatch){
+            return res.send("invalid password");
+        }
+
             let token = jwt.sign({email:user.email},"prabalkikey");
             res.cookie("token",token);
-            res.redirect("todo");
-        }
+            res.redirect("/todo");
     });
 
 })
 
-app.listen(2001);
+app.get("/todo",authmiddleware,(req,res)=>{
+    res.render("todo");
+});
+
+app.listen(2002);

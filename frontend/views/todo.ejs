@@ -1,101 +1,124 @@
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
     *{
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-style: normal;
+        margin: 0;
+        overflow: none;
         box-sizing: border-box;
-        scrollbar-width: none;
-        scroll-behavior: smooth;
     }
-    
+    .empty-tasklist{
+        width: 200px;
+        height: 200px;
+    }
     body{
-        color: white;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-        background-color: rgb(28, 26, 26);
-        width: 100%;
+        display: flex;
+        justify-content:center;
+        align-items: center;
+        min-height: 100vh;
+        background: url("/images/wallhaven-lyz3d2_3840x1600.png") no-repeat center / cover;
     }
-    
-    textarea{
-        resize: none;
-        outline: none;
-        border: none;
-    }
+
     .container{
         display: flex;
         justify-content: center;
         align-items: center;
+        width: 100%;
+        height: 100%;
+        padding: 0 20px ;
     }
-    .input-boxes{
-        overflow-y: none;
-        height: 100vh;
-        width:100%;
+    .todo-app{
+        width: 100%;
+        font-size: 14px;
+        max-width: 400px;
+        padding: 2rem;
         display: flex;
         flex-direction: column;
+        justify-content: center;
         align-items: center;
-        gap: 20px;
+        gap: 30px;
+        color: #dbdbdb;
+        box-shadow: 0 0 100px rgba(0, 0, 0, 0.6);
+        border-radius: 20px;
+        border: 3px solid rgba(255,255,255,0.18);
+        backdrop-filter: blur(15px);
     }
-    .title{
-        color: white;
-        width: 80%;
-        height: 50px;
-        padding:18px;
-        background-color: rgb(41, 40, 40);
-        border: 1px solid rgb(96, 90, 90);
-        border-radius: 12px;
-        transition: 0.2s ease-in-out;
+    .input-area{
+        display: flex;
+        justify-content:space-between;
+        align-items: center;
+        width: 100%;
     }
-    .title:active{
-        transform: scaleX(0.95);
-    }
-    .details{
-        width: 90%;
-        height: 250px;
-        color: white;
-        padding:18px;
-        background-color: rgb(41, 40, 40);
-        border: 1px solid rgb(96, 90, 90);
-        border-radius: 12px;
-        transition: 0.2s ease-in-out;
-    }
-    .details:active{
-        transform: scaleY(0.95);
-    }
-    .btn{
-        width: 80px;
-        height: 25px;
-        border: none;
+    #task{
+        flex: 1;
         outline: none;
-        color: white;
-        background-color: rgb(51, 149, 234);
-        border-radius: 10px;
+        border: none;
+        border-radius: 5px;
+        margin-right: 12px;
+        padding: 5px 14px;
+        background-color: rgba(232, 156, 191, 0.21);
+        color:#dbdbdb;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.306);
+        transition: 0.2s ease-in-out;
+    }
+    #task:hover{
+        transform: scaleY(1.1);
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.306);
+        background-color: rgba(63, 63, 172, 0.217);
+    }
+    #task::placeholder{
+        color: rgba(0, 0, 0, 0.555);
+    }
+    #add-task-btn{
+        outline: none;
+        height:28px;
+        border-radius: 50%;
+        width:28px;
+        color:#dbdbdb;
+        background-color: rgba(232, 156, 191, 0.21);
+        border: 2px soild rgba(255, 255, 255, 0.053);
         cursor: pointer;
         transition: 0.2s ease-in-out;
     }
-    .btn:hover{
-        transform:scaleX(0.9);
-        background-color: rgb(1, 107, 68);
+    #add-task-btn:hover{
+        transform: scale(1.1);
+        background-color: #fa003a79;
     }
-    .btn:active{
+    #add-task-btn:active{
         transform: scale(0.9);
+        background-color: #00faaf79;
     }
+
 </style>
-
-
-
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>todo-list</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>to do list application</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-    <h1>hey welcome to the todo list</h1>
-</body>
     <div class="container">
-        <div class="input-boxes">
-            <textarea name="title" class="title" placeholder="title"></textarea>
-            <textarea name="details" class="details" placeholder="details"></textarea>
-            <input type="submit" class="btn" value="submit">
+        <div class="todo-app">
+            <h1>To-Do-App</h1>
+            <form action="todo.ejs" class="input-area" method="post">
+                <input type="text" id="task" placeholder="Add a new task">
+                <button type="submit" id="add-task-btn"><i class="fa-solid fa-plus"></i></button> 
+            </form>
+            <div class="todo-container">
+                <ul id="task-list">
+                    <!-- <li>hey my name is prabal dwivedi what is your name tell me</li>
+                    <li>hey my name is prabal dwivedi what is your name tell me</li>
+                    <li>hey my name is prabal dwivedi what is your name tell me</li>
+                    <li>hey my name is prabal dwivedi </li>
+                    <li>hey!!!!</li> -->
+                </ul>
+            </div>
         </div>
     </div>
+</body>
 </html>
