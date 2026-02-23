@@ -3,20 +3,16 @@ const { ref } = require('node:process');
 
 const todoschema = mongoose.Schema({
 
-    title:{
+    todos:{
         type:String,
         required:true,
     },
-    details:{
-        type:String,
-        required:true
-    },
-    user:mongoose.Schema.ObjectId.type,
-    ref:"user",
-    required:true
+    user:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"user",
+    }
 },
 {
     timestamps:true
 });
-
-module.exports = mongoose.model("todolist",todoschema);
+module.exports = mongoose.model("todo",todoschema);

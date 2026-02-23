@@ -143,13 +143,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <form method="post" action="/signup">
+    <form method="post" action="/signup" id="signupform">
         <h1>Welcome to sign-up page</h1>
         <div class="container">
             <div class="input-box">
-                <input type="box" class="username" name="username" placeholder="username">
-                <input type="box" class="password" name="password" placeholder="password">
-                <input type="box" class="email" name="email" placeholder="email">
+                <input type="text" class="username" name="username" placeholder="username" required>
+                <input type="password" class="password" name="password" placeholder="password" required>
+                <input type="email" class="email" name="email" placeholder="email" required>
                 <input type="submit" class="btn" value="sign-in">
                 <div class="account">
                     <p>Already have an account?</p>
@@ -160,3 +160,4 @@
     </form>
 </body>
 </html>
+<script src="/js/signup.js"></script>

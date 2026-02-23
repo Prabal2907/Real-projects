@@ -17,7 +17,7 @@ const authmiddleware = async(req,res,next)=>{
         return res.redirect("/login");
     }
 
-    req.user = user;//attaching request to the user
+    req.user = user;
     
     next();
 }

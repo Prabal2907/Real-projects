@@ -2,6 +2,7 @@
     @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
     *{
         padding: 0;
+        scrollbar-width: none;
         font-family: "Poppins", sans-serif;
         font-weight: 600;
         font-style: normal;
@@ -58,7 +59,7 @@
         border-radius: 5px;
         margin-right: 12px;
         padding: 5px 14px;
-        background-color: rgba(232, 156, 191, 0.21);
+        background-color: rgba(232, 156, 191, 0.4);
         color:#dbdbdb;
         box-shadow: 0 0 40px rgba(0, 0, 0, 0.306);
         transition: 0.2s ease-in-out;
@@ -90,7 +91,48 @@
         transform: scale(0.9);
         background-color: #00faaf79;
     }
-
+    .task{
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        margin-bottom: 6px;
+    }
+    #task-list p{
+        width: 100%;
+        margin-top:5px;
+        border:1px soild rgba(255, 255, 255, 0.053);
+        border-radius: 8px;
+        margin-right:8px;
+        background-color:rgba(117, 59, 130, 0.454);
+        padding:8px;
+        cursor: pointer;
+        transition: 0.2s ease-in-out;
+    }
+    #task-list p:hover{
+        transform: scaleX(1.03);
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.306);
+        background-color:rgba(49, 19, 56, 0.454);
+    } 
+    .remove_button{ 
+        width:30px;
+        margin-top: 5px;
+        height: 25px;
+        cursor: pointer;
+        border: none;      
+        border-radius: 5px;
+        outline: none;
+        background-color:rgba(129, 50, 59, 0.454);
+        transition: 0.2s all ease-in-out;
+    }
+    .remove_button:hover{
+        transform: scaleY(1.2);
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.306);
+        background-color:rgba(255, 0, 30, 0.388);
+    }
+    .remove_button:active{
+        transform: scale(0.9);
+        background-color: #00faaf79;
+    }
 </style>
 
 <!DOCTYPE html>
@@ -105,20 +147,16 @@
     <div class="container">
         <div class="todo-app">
             <h1>To-Do-App</h1>
-            <form action="todo.ejs" class="input-area" method="post">
+            <form action="/todos/create" class="input-area" method="post">
                 <input type="text" id="task" placeholder="Add a new task">
                 <button type="submit" id="add-task-btn"><i class="fa-solid fa-plus"></i></button> 
             </form>
             <div class="todo-container">
                 <ul id="task-list">
-                    <!-- <li>hey my name is prabal dwivedi what is your name tell me</li>
-                    <li>hey my name is prabal dwivedi what is your name tell me</li>
-                    <li>hey my name is prabal dwivedi what is your name tell me</li>
-                    <li>hey my name is prabal dwivedi </li>
-                    <li>hey!!!!</li> -->
                 </ul>
             </div>
         </div>
     </div>
 </body>
 </html>
+<script type="module" src="/js/todo.js"></script>
